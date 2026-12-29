@@ -559,6 +559,18 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     });
   }
 
+  function firstSentence(text) {
+    var src = String(text || "").trim();
+    var masked = src.replace(/\b(?:U\.S\.A|U\.S|Mr|Mrs|Ms|Dr|St|VA)\./gi, function (abbr) {
+      return abbr.replace(/\./g, "\u0001");
+    });
+    var idx = masked.search(/\.\s/);
+    if (idx < 0) return src;
+    var short = src.slice(0, idx + 1);
+    if (short.charAt(short.length - 1) !== ".") short += ".";
+    return short;
+  }
+
   function collapseLeaderBios() {
     document.querySelectorAll("#ab-leaders .odrab-leader").forEach(function (card) {
       var ps = Array.prototype.filter.call(card.querySelectorAll("p"), function (p) {
@@ -566,14 +578,46 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       });
       if (!ps.length || card.getAttribute("data-odr-more") === "1") return;
       var full = (ps[0].textContent || "").trim();
-      var short = full.split(". ")[0];
-      if (short.charAt(short.length - 1) !== ".") short += ".";
-      addReadMore(card, ps, short);
+      addReadMore(card, ps, firstSentence(full));
     });
   }
 
+  function footerEl() {
+    return document.getElementById("footer-9n") || document.querySelector("footer");
+  }
+
+  function isBeforeFooter(node) {
+    var footer = footerEl();
+    if (!node) return false;
+    if (!footer) return true;
+    if (node === footer) return false;
+    return !!(node.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING);
+  }
+
+  function placeSiteGuide(sec) {
+    var faq = document.getElementById("odr-faq");
+    var sponsors = document.getElementById("odr-sponsors");
+    var footer = footerEl();
+    var anchor = null;
+    if (faq && faq.parentNode && isBeforeFooter(faq)) anchor = faq;
+    else if (sponsors && sponsors.parentNode && isBeforeFooter(sponsors)) anchor = sponsors;
+    else if (footer && footer.parentNode) anchor = footer;
+    if (anchor && anchor.parentNode) {
+      if (sec.parentNode !== anchor.parentNode || sec.nextSibling !== anchor) {
+        anchor.parentNode.insertBefore(sec, anchor);
+      }
+      return;
+    }
+    if (!sec.parentNode) document.body.appendChild(sec);
+  }
+
   function injectGuide() {
-    if (!isHome() || document.getElementById("odr-site-guide")) return;
+    if (!isHome()) return;
+    var existing = document.getElementById("odr-site-guide");
+    if (existing) {
+      placeSiteGuide(existing);
+      return;
+    }
     var sec = el("section", { id: "odr-site-guide" });
     var shell = el("div", { class: "odr-guide-shell" });
     var head = el("button", { type: "button", class: "odr-guide-head", "aria-expanded": "false" });
@@ -597,11 +641,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       var open = sec.classList.toggle("is-open");
       head.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    var faq = document.getElementById("odr-faq");
-    var footer = document.querySelector("footer");
-    if (faq && faq.parentNode) faq.parentNode.insertBefore(sec, faq.nextSibling);
-    else if (footer && footer.parentNode) footer.parentNode.insertBefore(sec, footer);
-    else document.body.appendChild(sec);
+    placeSiteGuide(sec);
   }
 
   function sponsorCard(href, name, role, logo, mono) {
@@ -618,6 +658,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     }
     a.appendChild(el("span", { class: "odr-sp-name" }, name));
     a.appendChild(el("span", { class: "odr-sp-role" }, role));
+    a.appendChild(el("span", { class: "odr-sp-cta" }, "Visit site →"));
     return a;
   }
 
@@ -712,9 +753,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     /* FAQ is moved above #scroll-stop after load on the homepage. Re-run once if it arrives late. */
     setTimeout(function () {
       accordionFaq();
-      injectGuide();
       injectSponsors();
+      injectGuide();
       polishTeam();
     }, 800);
+    window.addEventListener("load", function () {
+      injectSponsors();
+      injectGuide();
+    });
   });
 })();
