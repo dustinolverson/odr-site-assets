@@ -239,3 +239,482 @@ var links=folP.querySelectorAll("a");for(var n=0;n<links.length;n++){var link=li
 social.appendChild(f);social.appendChild(pills);card.appendChild(social);if(folP.parentNode)folP.parentNode.removeChild(folP);btnP.classList.add("odr-bio-actions");sec.setAttribute("data-odr-bio-cta","1")}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",upgrade);else upgrade();window.addEventListener("load",upgrade)})();
 })();
+
+/* === Apple-style One Dream Realty polish === */
+(function () {
+  if (window.__odrApplePolish) return;
+  window.__odrApplePolish = true;
+
+  /* Paste uploaded Brivity media-library URLs as the values.
+     Leave a value blank to keep the photo currently on the page.
+     Keys match the normalized filenames and the current live image URLs. */
+  var ODR_HEADSHOT_MAP = {
+    "dustin-olverson": "https://dustinolverson.github.io/odr-site-assets/team-normalized/dustin-olverson.jpg",
+    "margarita-olverson": "https://dustinolverson.github.io/odr-site-assets/team-normalized/margarita-olverson.jpg",
+    "lydia-harrell": "https://dustinolverson.github.io/odr-site-assets/team-normalized/lydia-harrell.jpg",
+    "venus-bolton": "https://dustinolverson.github.io/odr-site-assets/team-normalized/venus-bolton.jpg",
+    "sarah-ellis-huffman": "https://dustinolverson.github.io/odr-site-assets/team-normalized/sarah-ellis-huffman.jpg",
+    "kimberley-rosado": "https://dustinolverson.github.io/odr-site-assets/team-normalized/kimberley-rosado.jpg",
+    "anthony-taylor": "https://dustinolverson.github.io/odr-site-assets/team-normalized/anthony-taylor.jpg",
+    "becky-kim": "https://dustinolverson.github.io/odr-site-assets/team-normalized/becky-kim.jpg",
+    "candice-duncan": "https://dustinolverson.github.io/odr-site-assets/team-normalized/candice-duncan.jpg",
+    "dashawn-herring": "https://dustinolverson.github.io/odr-site-assets/team-normalized/dashawn-herring.jpg",
+    "denise-wardlaw": "https://dustinolverson.github.io/odr-site-assets/team-normalized/denise-wardlaw.jpg",
+    "ellie-quinonez": "https://dustinolverson.github.io/odr-site-assets/team-normalized/ellie-quinonez.jpg",
+    "joy-brewer": "https://dustinolverson.github.io/odr-site-assets/team-normalized/joy-brewer.jpg",
+    "mario-ta": "https://dustinolverson.github.io/odr-site-assets/team-normalized/mario-ta.jpg",
+    "shacorey-dancy": "https://dustinolverson.github.io/odr-site-assets/team-normalized/shacorey-dancy.jpg",
+    "tomeka-richardson": "https://dustinolverson.github.io/odr-site-assets/team-normalized/tomeka-richardson.jpg",
+    "vanessa-terry": "https://dustinolverson.github.io/odr-site-assets/team-normalized/vanessa-terry.jpg",
+    "https://cdn.brivity.com/images/people/49341857/cd6739b44f547e39d18f0b1ee9fca8be7bcfd432-original.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/dustin-olverson.jpg",
+    "https://cdn.brivity.com/images/people/72201813/6ebd9845b950b2bf4be4432e67f04078f06f8eea-original.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/margarita-olverson.jpg",
+    "https://images.brivityidx.com/assets/images/uploads/104948/lydia-harrell-director-of-operations.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/lydia-harrell.jpg",
+    "https://cdn.brivity.com/images/people/52463473/1e7f3ba2f23f572b154d02dd046346e985cd3408-original.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/venus-bolton.jpg",
+    "https://cdn.brivity.com/images/people/96651973/7b8eb8a192b693bc6effae40dbfb48c13fa298bf-original.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/sarah-ellis-huffman.jpg",
+    "https://cdn.brivity.com/images/people/89523268/f314db48ff7587b9450f5beabb21cf5fe068dea5-original.PNG": "https://dustinolverson.github.io/odr-site-assets/team-normalized/kimberley-rosado.jpg",
+    "https://cdn.brivity.com/images/people/60171807/81dbbe0ab2764c5d2cb053cd73eab42963c8a272-original.jpeg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/anthony-taylor.jpg",
+    "https://images.brivityidx.com/assets/images/uploads/104948/becky-kim-headshot.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/becky-kim.jpg",
+    "https://cdn.brivity.com/images/people/93303230/ee42722ef9d0f6eef880009b16deceb4f31aa0f8-original.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/candice-duncan.jpg",
+    "https://cdn.brivity.com/images/people/95183548/9291903d0369ebba8defaca06ed24a459f4779fb-original.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/dashawn-herring.jpg",
+    "https://cdn.brivity.com/images/people/81943754/2f2ce4b29b4a6e543d87213116a44f41b336c235-original.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/denise-wardlaw.jpg",
+    "https://cdn.brivity.com/images/people/85476777/fb68e42ca3d4fe971702717f1152bd441d1b74e7-original.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/ellie-quinonez.jpg",
+    "https://cdn.brivity.com/images/people/71739321/e146c8a9eaa0221cc9ef9bdd3d55d7b50b6f66af-original.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/joy-brewer.jpg",
+    "https://cdn.brivity.com/images/people/71891769/ddb3540c14a79f0c714a89ecec57a1d586e8e051-original.jpeg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/mario-ta.jpg",
+    "https://cdn.brivity.com/images/people/95183591/6ce17af48b566aee5ccff6c28b70bebf9c728cf2-original.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/shacorey-dancy.jpg",
+    "https://cdn.brivity.com/images/people/95612175/e0680fe3da66a2060098db98d036fd61eb35a899-original.png": "https://dustinolverson.github.io/odr-site-assets/team-normalized/tomeka-richardson.jpg",
+    "https://cdn.brivity.com/images/people/94966770/3d288b7170f74be9ff60c3765cd4eb770b63ab70-original.jpg": "https://dustinolverson.github.io/odr-site-assets/team-normalized/vanessa-terry.jpg"
+  };
+
+  var NAME_TO_SLUG = {
+    "dustin olverson": "dustin-olverson",
+    "margarita olverson": "margarita-olverson",
+    "lydia harrell": "lydia-harrell",
+    "venus bolton": "venus-bolton",
+    "sarah ellis-huffman": "sarah-ellis-huffman",
+    "kimberley rosado": "kimberley-rosado",
+    "anthony taylor": "anthony-taylor",
+    "becky kim": "becky-kim",
+    "candice duncan": "candice-duncan",
+    "dashawn herring": "dashawn-herring",
+    "da'shawn herring": "dashawn-herring",
+    "denise wardlaw": "denise-wardlaw",
+    "ellie quinonez": "ellie-quinonez",
+    "joy brewer": "joy-brewer",
+    "mario ta": "mario-ta",
+    "shacorey dancy": "shacorey-dancy",
+    "tomeka richardson": "tomeka-richardson",
+    "vanessa terry": "vanessa-terry"
+  };
+
+  var ZOOM = "https://scheduler.zoom.us/investment-coaching-dustin/-meet-with-dustin-";
+
+  function ready(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+
+  function isHome() {
+    var p = (location.pathname || "/").replace(/\/+$/, "") || "/";
+    return p === "/" || p === "/index";
+  }
+
+  function el(tag, attrs, html) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "class") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  function toast(msg) {
+    var t = document.getElementById("odr-toast");
+    if (!t) {
+      t = el("div", { id: "odr-toast", role: "status", "aria-live": "polite" });
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("is-on");
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(function () { t.classList.remove("is-on"); }, 1800);
+  }
+
+  function sharePage() {
+    var data = { title: document.title || "One Dream Realty Group", url: window.location.href };
+    if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      navigator.share(data).catch(function () { copyLink(); });
+      return;
+    }
+    copyLink();
+  }
+
+  function copyLink() {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { toast("Link copied"); }).catch(function () { fallbackCopy(url); });
+    } else fallbackCopy(url);
+  }
+
+  function fallbackCopy(url) {
+    var ta = document.createElement("textarea");
+    ta.value = url;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast("Link copied"); }
+    catch (e) { toast(url); }
+    document.body.removeChild(ta);
+  }
+
+  function dropdown(title, bodyHtml) {
+    var wrap = el("div", { class: "odr-drop" });
+    var btn = el("button", { type: "button", "aria-expanded": "false" });
+    btn.innerHTML = "<span>" + title + "</span><span class=\"odr-chev\" aria-hidden=\"true\">▾</span>";
+    var panel = el("div", { class: "odr-drop-panel" });
+    var inner = el("div");
+    inner.innerHTML = bodyHtml;
+    panel.appendChild(inner);
+    wrap.appendChild(btn);
+    wrap.appendChild(panel);
+    btn.addEventListener("click", function () {
+      var open = wrap.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    return wrap;
+  }
+
+  var GUIDE = [
+    ["Search Live MLS Homes", "Open Listings and search by city, price, or address. Results update from the live MLS. <a href=\"/search\">Search homes →</a>"],
+    ["VA vs. Conventional Payment Estimator", "On the homepage, use the payment estimator to compare a 0%-down VA loan with a conventional loan. It is a quick estimate only. Your lender confirms rates, taxes, and insurance. <a href=\"/#odr-est\">Open the estimator →</a>"],
+    ["Instant Home Value", "Enter your address on the Home Value page for a starting estimate, then book a call for a pricing review based on recent nearby sales. <a href=\"/home_value\">Get a home value →</a>"],
+    ["Private Cash Offer", "If you want a simpler sale, request a private cash offer and we will walk you through the options. <a href=\"/cash-offer\">Request a cash offer →</a>"],
+    ["Book a 30-Min Call with Dustin", "Pick a time with Dustin. Calls are offered Thursdays and Fridays, 9–11am. <a href=\"" + ZOOM + "\" target=\"_blank\" rel=\"noopener noreferrer\">Book a 30-minute call →</a>"]
+  ];
+
+  var ANSWERS = [
+    ["VA 0%-down and funding fee exemptions", "Eligible VA buyers can often purchase with 0% down and no monthly PMI. The VA funding fee is often financed into the loan. Many veterans with a service-connected disability are exempt from the funding fee. A lender confirms eligibility. <a href=\"/va-loan-homes-richmond\">VA loan guide →</a>"],
+    ["Assumable VA loans", "Some VA loans can be assumed by a qualified buyer, which can matter when the existing rate is lower than today's rates. Assumption has lender and VA requirements, and it is not available on every loan. Ask us to check a specific listing."],
+    ["Private as-is cash offers, no clean-out", "A private cash offer can be a fit if you want to sell as-is and skip repairs or a clean-out. We will explain the offer beside a traditional listing so you can compare. <a href=\"/cash-offer\">Cash offer page →</a>"],
+    ["Closing and title protection with Regal Title", "Regal Title &amp; Escrow is a veteran-owned title and settlement company. They handle closing, title search, and settlement so the transfer is documented and protected. <a href=\"https://regaltitleco.com\" target=\"_blank\" rel=\"noopener noreferrer\">regaltitleco.com →</a>"],
+    ["Virginia buyer representation agreements", "In Virginia, a written buyer agreement explains how your agent represents you and how compensation works before you tour homes. We walk through it in plain language before you sign. This is not legal advice."],
+    ["Pre-listing timeline", "Most sellers do best with a short plan: pricing review, prep and photos, launch, showings, then offers and closing. Timing depends on the home and the market. <a href=\"/selling\">Selling with us →</a>"]
+  ];
+
+  function fillDrawer(kind) {
+    var drawer = document.getElementById("odr-drawer");
+    var title = document.getElementById("odr-drawer-title");
+    var body = document.getElementById("odr-drawer-body");
+    body.innerHTML = "";
+    var items = kind === "answers" ? ANSWERS : GUIDE;
+    title.textContent = kind === "answers" ? "Questions You Didn't Know to Ask" : "How to Use This Site";
+    items.forEach(function (pair) { body.appendChild(dropdown(pair[0], "<p>" + pair[1] + "</p>")); });
+  }
+
+  function openDrawer(kind) {
+    fillDrawer(kind);
+    document.getElementById("odr-drawer").classList.add("is-open");
+    document.getElementById("odr-drawer-backdrop").classList.add("is-open");
+    document.getElementById("odr-drawer").setAttribute("aria-hidden", "false");
+  }
+
+  function closeDrawer() {
+    var d = document.getElementById("odr-drawer");
+    var b = document.getElementById("odr-drawer-backdrop");
+    if (d) { d.classList.remove("is-open"); d.setAttribute("aria-hidden", "true"); }
+    if (b) b.classList.remove("is-open");
+  }
+
+  function buildChrome() {
+    if (!document.getElementById("odr-progress")) {
+      document.body.appendChild(el("div", { id: "odr-progress", "aria-hidden": "true" }));
+    }
+    if (!document.getElementById("odr-dock")) {
+      var dock = el("div", { id: "odr-dock", role: "navigation", "aria-label": "Site tools" });
+      var b1 = el("button", { type: "button" }, "Site Guide");
+      var b2 = el("button", { type: "button" }, "Smart Answers");
+      var b3 = el("button", { type: "button", class: "odr-dock-share" }, "Share");
+      b1.addEventListener("click", function () { openDrawer("guide"); });
+      b2.addEventListener("click", function () { openDrawer("answers"); });
+      b3.addEventListener("click", sharePage);
+      dock.appendChild(b1); dock.appendChild(b2); dock.appendChild(b3);
+      document.body.appendChild(dock);
+    }
+    if (!document.getElementById("odr-drawer")) {
+      var back = el("div", { id: "odr-drawer-backdrop" });
+      back.addEventListener("click", closeDrawer);
+      var drawer = el("aside", { id: "odr-drawer", role: "dialog", "aria-modal": "true", "aria-hidden": "true", "aria-labelledby": "odr-drawer-title" });
+      drawer.innerHTML = "<header><h2 id=\"odr-drawer-title\">How to Use This Site</h2><button type=\"button\" class=\"odr-drawer-close\" aria-label=\"Close\">×</button></header><div id=\"odr-drawer-body\"></div>";
+      drawer.querySelector(".odr-drawer-close").addEventListener("click", closeDrawer);
+      document.body.appendChild(back);
+      document.body.appendChild(drawer);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
+    }
+    var onScroll = function () {
+      var bar = document.getElementById("odr-progress");
+      if (!bar) return;
+      var doc = document.documentElement;
+      var max = (doc.scrollHeight - doc.clientHeight) || 1;
+      var pct = Math.max(0, Math.min(1, (window.scrollY || doc.scrollTop) / max));
+      bar.style.width = (pct * 100).toFixed(2) + "%";
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  function accordionFaq() {
+    var faq = document.getElementById("odr-faq");
+    if (!faq || faq.getAttribute("data-odr-acc") === "1") return;
+    faq.setAttribute("data-odr-acc", "1");
+    var items = faq.querySelectorAll(".odr-faq-item");
+    items.forEach(function (item, idx) {
+      var h = item.querySelector("h3");
+      var p = item.querySelector("p");
+      if (!h || !p) return;
+      var btn = el("button", { type: "button", class: "odr-acc-btn", "aria-expanded": "false" });
+      var label = el("span");
+      label.textContent = h.textContent;
+      var icon = el("span", { class: "odr-acc-icon", "aria-hidden": "true" }, "+");
+      btn.appendChild(label);
+      btn.appendChild(icon);
+      h.textContent = "";
+      h.appendChild(btn);
+      var panel = el("div", { class: "odr-acc-panel", id: "odr-faq-panel-" + idx });
+      var inner = el("div");
+      p.parentNode.insertBefore(panel, p);
+      inner.appendChild(p);
+      panel.appendChild(inner);
+      btn.setAttribute("aria-controls", panel.id);
+      btn.addEventListener("click", function () {
+        var open = item.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+  }
+
+  function addReadMore(anchor, nodes, leadText) {
+    if (!nodes.length || anchor.getAttribute("data-odr-more") === "1") return;
+    anchor.setAttribute("data-odr-more", "1");
+    var lead = el("p", { class: "odr-more-lead" });
+    lead.textContent = leadText;
+    var body = el("div", { class: "odr-more-body" });
+    var inner = el("div");
+    nodes[0].parentNode.insertBefore(lead, nodes[0]);
+    lead.parentNode.insertBefore(body, nodes[0]);
+    nodes.forEach(function (n) { inner.appendChild(n); });
+    body.appendChild(inner);
+    var btn = el("button", { type: "button", class: "odr-more-toggle", "aria-expanded": "false" }, "Read more ▾");
+    body.parentNode.insertBefore(btn, body.nextSibling);
+    btn.addEventListener("click", function () {
+      var open = body.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Show less ▴" : "Read more ▾";
+    });
+  }
+
+  function collapseBio() {
+    var creds = document.getElementById("odr-creds");
+    if (!creds || !creds.parentNode) return;
+    var nodes = [];
+    var n = creds.nextElementSibling;
+    while (n) {
+      if (n.id === "odr-va") break;
+      if (n.tagName === "P") nodes.push(n);
+      n = n.nextElementSibling;
+    }
+    if (nodes.length < 1) return;
+    addReadMore(creds, nodes, "Dustin Olverson is the Branch Owner and Team Leader of eXp Realty-Richmond and the founder of One Dream Realty Group, a veteran-led team serving Richmond, Chesterfield, and nearby areas.");
+  }
+
+  function collapseCards() {
+    var cards = document.querySelectorAll("#odr-paths a.odr-card");
+    cards.forEach(function (card) {
+      var p = card.querySelector("p");
+      if (!p || card.getAttribute("data-odr-more") === "1") return;
+      var full = (p.textContent || "").trim();
+      if (full.length < 90) return;
+      card.setAttribute("data-odr-more", "1");
+      var short = full.split(". ")[0];
+      if (short.length > 92) short = short.slice(0, 88).replace(/\s+\S*$/, "") + "…";
+      else if (short.charAt(short.length - 1) !== ".") short += ".";
+      var lead = el("p", { class: "odr-more-lead" });
+      lead.textContent = short;
+      p.parentNode.insertBefore(lead, p);
+      var body = el("div", { class: "odr-more-body" });
+      var inner = el("div");
+      inner.appendChild(p);
+      body.appendChild(inner);
+      lead.parentNode.insertBefore(body, lead.nextSibling);
+      var btn = el("button", { type: "button", class: "odr-more-toggle", "aria-expanded": "false" }, "Read more ▾");
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var open = body.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.textContent = open ? "Show less ▴" : "Read more ▾";
+      });
+      body.parentNode.insertBefore(btn, body.nextSibling);
+    });
+  }
+
+  function collapseLeaderBios() {
+    document.querySelectorAll("#ab-leaders .odrab-leader").forEach(function (card) {
+      var ps = Array.prototype.filter.call(card.querySelectorAll("p"), function (p) {
+        return !p.classList.contains("odrab-role") && (p.textContent || "").trim().length > 140;
+      });
+      if (!ps.length || card.getAttribute("data-odr-more") === "1") return;
+      var full = (ps[0].textContent || "").trim();
+      var short = full.split(". ")[0];
+      if (short.charAt(short.length - 1) !== ".") short += ".";
+      addReadMore(card, ps, short);
+    });
+  }
+
+  function injectGuide() {
+    if (!isHome() || document.getElementById("odr-site-guide")) return;
+    var sec = el("section", { id: "odr-site-guide" });
+    var shell = el("div", { class: "odr-guide-shell" });
+    var head = el("button", { type: "button", class: "odr-guide-head", "aria-expanded": "false" });
+    head.innerHTML = "<span>How to Use This Site &amp; Answers You Didn't Know to Ask</span><span class=\"odr-chev\" aria-hidden=\"true\">▾</span>";
+    var panel = el("div", { class: "odr-guide-panel" });
+    var inner = el("div");
+    inner.appendChild(el("h3", null, "How to Use This Site"));
+    GUIDE.forEach(function (pair) { inner.appendChild(dropdown(pair[0], "<p>" + pair[1] + "</p>")); });
+    inner.appendChild(el("h3", null, "Questions You Didn't Know to Ask"));
+    ANSWERS.forEach(function (pair) { inner.appendChild(dropdown(pair[0], "<p>" + pair[1] + "</p>")); });
+    var actions = el("div", { class: "odr-guide-actions" });
+    var share = el("button", { type: "button", class: "odr-share-inline" }, "Share this page");
+    share.addEventListener("click", sharePage);
+    actions.appendChild(share);
+    inner.appendChild(actions);
+    panel.appendChild(inner);
+    shell.appendChild(head);
+    shell.appendChild(panel);
+    sec.appendChild(shell);
+    head.addEventListener("click", function () {
+      var open = sec.classList.toggle("is-open");
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    var faq = document.getElementById("odr-faq");
+    var footer = document.querySelector("footer");
+    if (faq && faq.parentNode) faq.parentNode.insertBefore(sec, faq.nextSibling);
+    else if (footer && footer.parentNode) footer.parentNode.insertBefore(sec, footer);
+    else document.body.appendChild(sec);
+  }
+
+  function sponsorCard(href, name, role, logo, mono) {
+    var a = el("a", { class: "odr-sp-card", href: href, target: "_blank", rel: "noopener noreferrer" });
+    if (logo) {
+      var img = el("img", { src: logo, alt: name });
+      img.addEventListener("error", function () {
+        var m = el("span", { class: "odr-mono", "aria-hidden": "true" }, mono);
+        if (img.parentNode) img.parentNode.replaceChild(m, img);
+      });
+      a.appendChild(img);
+    } else {
+      a.appendChild(el("span", { class: "odr-mono", "aria-hidden": "true" }, mono));
+    }
+    a.appendChild(el("span", { class: "odr-sp-name" }, name));
+    a.appendChild(el("span", { class: "odr-sp-role" }, role));
+    return a;
+  }
+
+  function injectSponsors() {
+    var footer = document.querySelector("footer");
+    if (isHome() && !document.getElementById("odr-sponsors")) {
+      var sec = el("section", { id: "odr-sponsors", "aria-label": "Proud Sponsors and Partners" });
+      sec.innerHTML = "<div class=\"odr-sp-shell\"><h2>Proud Sponsors &amp; Partners</h2><p class=\"odr-sp-lead\">Veteran-owned partners behind a calmer closing.</p><div class=\"odr-sp-grid\"></div></div>";
+      var grid = sec.querySelector(".odr-sp-grid");
+      grid.appendChild(sponsorCard("https://regaltitleco.com", "Regal Title &amp; Escrow", "Veteran-Owned Title &amp; Settlement", "https://exprichmond.com/images/logos/regal-title.png", "RT"));
+      grid.appendChild(sponsorCard("https://exprichmond.com", "eXp Realty – Richmond", "Richmond Branch &amp; Agent Network", "", "eXp"));
+      if (footer && footer.parentNode) footer.parentNode.insertBefore(sec, footer);
+      else document.body.appendChild(sec);
+    }
+    if (footer && !document.getElementById("odr-footer-partners")) {
+      var row = el("div", { id: "odr-footer-partners" });
+      row.innerHTML = "<span>Partners</span>" +
+        "<a href=\"https://regaltitleco.com\" target=\"_blank\" rel=\"noopener noreferrer\">Regal Title &amp; Escrow</a>" +
+        "<a href=\"https://exprichmond.com\" target=\"_blank\" rel=\"noopener noreferrer\">eXp Realty – Richmond</a>";
+      footer.appendChild(row);
+    }
+  }
+
+  function stripSrc(src) {
+    return (src || "").split("?")[0];
+  }
+
+  function slugFromAlt(alt) {
+    var name = (alt || "").split(",")[0].trim().toLowerCase().replace(/’/g, "'");
+    return NAME_TO_SLUG[name] || "";
+  }
+
+  function mappedUrl(img) {
+    var src = stripSrc(img.getAttribute("src"));
+    var slug = slugFromAlt(img.getAttribute("alt"));
+    var bySlug = slug && ODR_HEADSHOT_MAP[slug];
+    var bySrc = ODR_HEADSHOT_MAP[src];
+    return bySlug || bySrc || "";
+  }
+
+  function polishTeam() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var kill = [];
+    while (walker.nextNode()) {
+      if ((walker.currentNode.nodeValue || "").trim() === "div>") kill.push(walker.currentNode);
+    }
+    kill.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+
+    var imgs = document.querySelectorAll("#ab-leaders img, #odr-agent-grid img");
+    imgs.forEach(function (img) {
+      var next = mappedUrl(img);
+      if (next) img.setAttribute("src", next);
+      img.style.aspectRatio = "4 / 5";
+      img.style.objectFit = "cover";
+      img.style.objectPosition = "center top";
+      img.style.background = "#f3efe6";
+    });
+  }
+
+  function reveal() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var nodes = document.querySelectorAll("#odr-paths, #odr-faq, #odr-site-guide, #odr-sponsors, #ab-leaders, #odr-agent-grid, #odr-home-guides");
+    if (reduce || !("IntersectionObserver" in window)) {
+      nodes.forEach(function (n) { n.classList.add("is-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    nodes.forEach(function (n) {
+      n.classList.add("odr-reveal");
+      io.observe(n);
+    });
+  }
+
+  ready(function () {
+    document.body.classList.add("odr-apple");
+    buildChrome();
+    accordionFaq();
+    collapseBio();
+    collapseCards();
+    collapseLeaderBios();
+    injectGuide();
+    injectSponsors();
+    polishTeam();
+    reveal();
+    /* FAQ is moved above #scroll-stop after load on the homepage. Re-run once if it arrives late. */
+    setTimeout(function () {
+      accordionFaq();
+      injectGuide();
+      injectSponsors();
+      polishTeam();
+    }, 800);
+  });
+})();
