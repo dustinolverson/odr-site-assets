@@ -322,3 +322,134 @@ body.odr-apple #page section{scroll-margin-top:84px}
   #odr-faq .odr-acc-panel,#odr-faq .odr-acc-icon,.odr-more-body,.odr-drop .odr-drop-panel,.odr-drop .odr-chev,
   #odr-drawer,#odr-drawer-backdrop,#odr-site-guide .odr-guide-panel,#odr-progress{transition:none}
 }
+
+/* Team Member Access */
+#page > #odr-team-access,
+#odr-team-access{
+  background:#f7f5f0!important;
+  padding:14px 20px 16px;
+  position:relative;
+  z-index:2;
+  border-bottom:1px solid #e4dccb;
+}
+#odr-team-access .odr-team-access-shell{
+  max-width:560px;
+  margin:0 auto;
+}
+#odr-team-access a.odr-team-access-card{
+  display:block;
+  line-height:0;
+  border-radius:10px;
+  text-decoration:none;
+}
+#odr-team-access a.odr-team-access-card:focus-visible{
+  outline:3px solid #e2c58f;
+  outline-offset:3px;
+}
+#odr-team-access img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  object-fit:contain;
+}
+a.odr-team-login{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#f4efe4!important;
+  text-decoration:none!important;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  line-height:1;
+}
+a.odr-team-login img{
+  width:30px;
+  height:30px;
+  display:block;
+  flex:none;
+  object-fit:contain;
+}
+a.odr-team-login:hover,
+a.odr-team-login:focus{
+  color:#e2c58f!important;
+}
+a.odr-team-login:focus-visible{
+  outline:2px solid #e2c58f;
+  outline-offset:3px;
+}
+#odr-team-login-nav{
+  float:left;
+  height:100px;
+  margin:0 0 0 18px;
+  font-size:12px;
+}
+@media (max-width:1439px){
+  #odr-team-login-nav{
+    margin-left:8px;
+  }
+  #odr-team-login-nav span{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+}
+@media (max-width:1365px){
+  #odr-team-login-nav{display:none!important}
+}
+#slide-out .header-flex a.odr-team-login-compact{
+  margin-left:auto;
+  margin-right:12px;
+  color:#0d2440!important;
+  font-size:12px;
+}
+#slide-out .header-flex a.odr-team-login-compact:hover,
+#slide-out .header-flex a.odr-team-login-compact:focus{
+  color:#8a6a1c!important;
+}
+#slide-out-nav .render-menu ul li.odr-team-login-item{
+  text-align:center;
+}
+#slide-out-nav .render-menu ul li a.odr-team-login-menu{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:#0d2440!important;
+  font-size:14px;
+  padding:8px 0;
+}
+#slide-out-nav .render-menu ul li a.odr-team-login-menu:hover,
+#slide-out-nav .render-menu ul li a.odr-team-login-menu:focus{
+  color:#8a6a1c!important;
+}
+#slide-out-nav a.odr-team-login-menu img{
+  width:32px;
+  height:32px;
+}
+@media (max-width:767px){
+  #page > #odr-team-access,
+  #odr-team-access{padding:10px 12px 12px}
+  #odr-team-access .odr-team-access-shell{max-width:none}
+}
+@media (max-width:480px){
+  #slide-out .header-flex a.odr-team-login-compact span{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+}

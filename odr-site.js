@@ -1,5 +1,9 @@
 /* One Dream Realty site assets. Original Brivity end-body utility scripts first (moved here to fit the 8 KB Brivity limit), then all ODR scripts, in original order. */
 
+/* Intranet login URL. Leave empty until the agent intranet is published.
+   While this is empty, the homepage Team Member Access card and Team Login links stay hidden. */
+var ODR_TEAM_ACCESS_URL = "";
+
 /* Brivity utility script @0 */
 (function(){
     $('.menu-toggle').click(function() {
@@ -762,4 +766,98 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       injectGuide();
     });
   });
+})();
+
+/* Team Member Access: homepage card under the nav, plus compact Team Login links. */
+(function () {
+  var ASSET_BASE = "https://dustinolverson.github.io/odr-site-assets/team-access/";
+  var CARD_SRC = ASSET_BASE + "team-access-card.png";
+  var ICON_SRC = ASSET_BASE + "team-access-icon.png";
+  var CARD_ALT = "Team Member Access – One Dream Realty agent login";
+
+  function accessUrl() {
+    return String(typeof ODR_TEAM_ACCESS_URL === "string" ? ODR_TEAM_ACCESS_URL : "").trim();
+  }
+
+  function isHome() {
+    var p = (location.pathname || "/").replace(/\/+$/, "") || "/";
+    return p === "/" || p === "/index";
+  }
+
+  function loginLink(id, extraClass) {
+    var a = document.createElement("a");
+    a.id = id;
+    a.className = "odr-team-login" + (extraClass ? " " + extraClass : "");
+    a.href = accessUrl();
+    a.setAttribute("aria-label", "Team Login");
+    var img = document.createElement("img");
+    img.src = ICON_SRC;
+    img.alt = "";
+    img.width = 30;
+    img.height = 30;
+    var label = document.createElement("span");
+    label.textContent = "Team Login";
+    a.appendChild(img);
+    a.appendChild(label);
+    return a;
+  }
+
+  function injectCard() {
+    if (!isHome() || !accessUrl() || document.getElementById("odr-team-access")) return;
+    var hero = document.getElementById("premium-1");
+    if (!hero || !hero.parentNode) return;
+    var sec = document.createElement("div");
+    sec.id = "odr-team-access";
+    sec.setAttribute("role", "region");
+    sec.setAttribute("aria-label", "Team Member Access");
+    var shell = document.createElement("div");
+    shell.className = "odr-team-access-shell";
+    var link = document.createElement("a");
+    link.className = "odr-team-access-card";
+    link.href = accessUrl();
+    var img = document.createElement("img");
+    img.src = CARD_SRC;
+    img.alt = CARD_ALT;
+    img.width = 1200;
+    img.height = 630;
+    link.appendChild(img);
+    shell.appendChild(link);
+    sec.appendChild(shell);
+    hero.parentNode.insertBefore(sec, hero);
+  }
+
+  function injectHeaderLinks() {
+    if (!accessUrl()) return;
+
+    var nav = document.querySelector("#premium-navigation .main-nav .container");
+    var collapse = nav && nav.querySelector(".navbar-collapse");
+    if (nav && collapse && !document.getElementById("odr-team-login-nav")) {
+      nav.insertBefore(loginLink("odr-team-login-nav", "odr-team-login-desktop"), collapse);
+    }
+
+    var flex = document.querySelector("#slide-out .header-flex");
+    var toggle = flex && flex.querySelector(".menu-toggle");
+    if (flex && toggle && !document.getElementById("odr-team-login-mobile")) {
+      flex.insertBefore(loginLink("odr-team-login-mobile", "odr-team-login-compact"), toggle);
+    }
+
+    var menu = document.querySelector("#slide-out-nav .render-menu > ul");
+    if (menu && !document.getElementById("odr-team-login-menu")) {
+      var li = document.createElement("li");
+      li.className = "nav-item odr-team-login-item";
+      li.appendChild(loginLink("odr-team-login-menu", "odr-team-login-menu"));
+      menu.appendChild(li);
+    }
+  }
+
+  function run() {
+    if (!accessUrl()) return;
+    injectCard();
+    injectHeaderLinks();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+  window.addEventListener("load", run);
+  setTimeout(run, 800);
 })();
