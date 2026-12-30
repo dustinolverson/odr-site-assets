@@ -3,10 +3,6 @@
 /* Intranet login URL. Leave empty until the agent intranet is published.
    While this is empty, TEAM LOGIN stays hidden. */
 var ODR_TEAM_ACCESS_URL = "";
-var ODR_BRIVITY_CRM_LOGIN_URL = "https://www.brivity.com/users/sign_in";
-var ODR_EXP_REALTY_LOGIN_URL = "https://my.exprealty.com/";
-var ODR_SKYSLOPE_LOGIN_URL = "https://app.skyslope.com";
-var ODR_EXP_RICHMOND_URL = "https://www.exprichmond.com";
 
 /* Brivity utility script @0 */
 (function(){
@@ -772,37 +768,12 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   });
 })();
 
-/* Team Login: desktop nav dropdown, phone badge, and slide-out menu entry. */
+/* Team Login: desktop nav link, phone badge, and slide-out menu entry. */
 (function () {
   var ICON_SRC = "https://dustinolverson.github.io/odr-site-assets/team-access/team-access-icon.png";
 
   function accessUrl() {
     return String(typeof ODR_TEAM_ACCESS_URL === "string" ? ODR_TEAM_ACCESS_URL : "").trim();
-  }
-
-  function teamLinks() {
-    return [
-      { label: "Team Member Access", href: accessUrl(), external: false },
-      { label: "Brivity CRM Login", href: ODR_BRIVITY_CRM_LOGIN_URL, external: true },
-      { label: "eXp Realty Login", href: ODR_EXP_REALTY_LOGIN_URL, external: true },
-      { label: "SkySlope Login", href: ODR_SKYSLOPE_LOGIN_URL, external: true },
-      { label: "eXp Richmond", href: ODR_EXP_RICHMOND_URL, external: true }
-    ];
-  }
-
-  function dropItem(link) {
-    var li = document.createElement("li");
-    li.className = "sec-nav-drop-color";
-    var a = document.createElement("a");
-    a.className = "sec-nav-drop-link-color";
-    a.href = link.href;
-    a.textContent = link.label;
-    if (link.external) {
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-    }
-    li.appendChild(a);
-    return li;
   }
 
   function injectDesktopNav() {
@@ -812,40 +783,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     if (!whoItem || !whoItem.parentNode) return;
     var li = document.createElement("li");
     li.id = "odr-team-login-nav";
-    li.className = "nav-item dropdown";
-    var toggle = document.createElement("a");
-    toggle.className = "dropdown-toggle sec-nav-link-color";
-    toggle.setAttribute("data-toggle", "dropdown");
-    toggle.setAttribute("data-hover", "dropdown");
-    toggle.setAttribute("data-delay", "0");
-    toggle.setAttribute("data-close-others", "false");
-    toggle.setAttribute("href", "#");
-    toggle.setAttribute("aria-haspopup", "true");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.appendChild(document.createTextNode("TEAM LOGIN"));
-    var caret = document.createElement("i");
-    caret.className = "fa fa-angle-down";
-    toggle.appendChild(caret);
-    var menu = document.createElement("ul");
-    menu.className = "dropdown-menu";
-    teamLinks().forEach(function (link) { menu.appendChild(dropItem(link)); });
-    li.appendChild(toggle);
-    li.appendChild(menu);
+    li.className = "nav-item";
+    var a = document.createElement("a");
+    a.className = "sec-nav-link-color";
+    a.href = accessUrl();
+    a.textContent = "TEAM LOGIN";
+    li.appendChild(a);
     whoItem.parentNode.insertBefore(li, whoItem.nextSibling);
-    toggle.addEventListener("click", function (e) { e.preventDefault(); });
-    toggle.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggle.click();
-      }
-    });
-  }
-
-  function closePhoneMenu() {
-    var pop = document.getElementById("odr-team-login-pop");
-    var btn = document.getElementById("odr-team-login-mobile");
-    if (pop) pop.hidden = true;
-    if (btn) btn.setAttribute("aria-expanded", "false");
   }
 
   function injectPhoneBadge() {
@@ -853,50 +797,18 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     var flex = document.querySelector("#slide-out .header-flex");
     var toggle = flex && flex.querySelector(".menu-toggle");
     if (!flex || !toggle) return;
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "odr-team-login-mobile";
-    btn.className = "odr-team-login-badge";
-    btn.setAttribute("aria-label", "Team Login");
-    btn.setAttribute("aria-haspopup", "true");
-    btn.setAttribute("aria-expanded", "false");
-    btn.setAttribute("aria-controls", "odr-team-login-pop");
+    var a = document.createElement("a");
+    a.id = "odr-team-login-mobile";
+    a.className = "odr-team-login-badge";
+    a.href = accessUrl();
+    a.setAttribute("aria-label", "Team Login");
     var img = document.createElement("img");
     img.src = ICON_SRC;
     img.alt = "";
     img.width = 30;
     img.height = 30;
-    btn.appendChild(img);
-    var pop = document.createElement("div");
-    pop.id = "odr-team-login-pop";
-    pop.className = "odr-team-login-pop";
-    pop.hidden = true;
-    pop.setAttribute("role", "menu");
-    teamLinks().forEach(function (link) {
-      var a = document.createElement("a");
-      a.href = link.href;
-      a.textContent = link.label;
-      a.setAttribute("role", "menuitem");
-      if (link.external) {
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-      }
-      pop.appendChild(a);
-    });
-    flex.insertBefore(btn, toggle);
-    document.body.appendChild(pop);
-    btn.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      var open = pop.hidden;
-      pop.hidden = !open;
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open) {
-        var r = btn.getBoundingClientRect();
-        pop.style.top = Math.round(r.bottom + 8) + "px";
-        pop.style.right = Math.max(12, Math.round(window.innerWidth - r.right)) + "px";
-      }
-    });
+    a.appendChild(img);
+    flex.insertBefore(a, toggle);
   }
 
   function injectSlideMenu() {
@@ -920,18 +832,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     injectPhoneBadge();
     injectSlideMenu();
   }
-
-  document.addEventListener("click", function (e) {
-    var pop = document.getElementById("odr-team-login-pop");
-    var btn = document.getElementById("odr-team-login-mobile");
-    if (!pop || pop.hidden) return;
-    if (pop.contains(e.target) || (btn && btn.contains(e.target))) return;
-    closePhoneMenu();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closePhoneMenu();
-  });
-  window.addEventListener("resize", closePhoneMenu);
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();

@@ -324,50 +324,24 @@ body.odr-apple #page section{scroll-margin-top:84px}
 }
 
 /* Team Login */
-#odr-team-login-nav > a .fa-angle-down{margin-left:4px}
-button.odr-team-login-badge{
-  appearance:none;
-  border:0;
-  background:transparent;
-  padding:0;
+a.odr-team-login-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   margin:0 12px 0 auto;
   width:30px;
   height:30px;
-  cursor:pointer;
   flex:none;
 }
-button.odr-team-login-badge img{
+a.odr-team-login-badge img{
   width:30px;
   height:30px;
   display:block;
   object-fit:contain;
 }
-button.odr-team-login-badge:focus-visible{
+a.odr-team-login-badge:focus-visible{
   outline:2px solid #c8a24a;
   outline-offset:2px;
-}
-#odr-team-login-pop{
-  position:fixed;
-  z-index:10050;
-  width:min(260px, calc(100vw - 24px));
-  background:#fff;
-  border:1px solid #e4dccb;
-  border-radius:14px;
-  box-shadow:0 10px 30px rgba(13,36,64,.08);
-  padding:8px;
-}
-#odr-team-login-pop a{
-  display:block;
-  padding:8px 12px;
-  border-radius:10px;
-  color:#0d2440!important;
-  font-weight:450;
-  text-decoration:none!important;
-}
-#odr-team-login-pop a:hover,
-#odr-team-login-pop a:focus{
-  background:#f3efe6;
-  color:#0d2440!important;
 }
 @media (max-width:1439px){
   #odr-team-login-nav{display:none!important}
