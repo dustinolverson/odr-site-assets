@@ -2,7 +2,7 @@
 
 /* Intranet login URL. Leave empty until the agent intranet is published.
    While this is empty, TEAM LOGIN stays hidden. */
-var ODR_TEAM_ACCESS_URL = "";
+var ODR_TEAM_ACCESS_URL = "https://one-dream-intranet.apps.grok.bot/login";
 
 /* Brivity utility script @0 */
 (function(){
