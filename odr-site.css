@@ -322,3 +322,27 @@ body.odr-apple #page section{scroll-margin-top:84px}
   #odr-faq .odr-acc-panel,#odr-faq .odr-acc-icon,.odr-more-body,.odr-drop .odr-drop-panel,.odr-drop .odr-chev,
   #odr-drawer,#odr-drawer-backdrop,#odr-site-guide .odr-guide-panel,#odr-progress{transition:none}
 }
+
+/* Team Login */
+a.odr-team-login-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 12px 0 auto;
+  width:30px;
+  height:30px;
+  flex:none;
+}
+a.odr-team-login-badge img{
+  width:30px;
+  height:30px;
+  display:block;
+  object-fit:contain;
+}
+a.odr-team-login-badge:focus-visible{
+  outline:2px solid #c8a24a;
+  outline-offset:2px;
+}
+@media (max-width:1439px){
+  #odr-team-login-nav{display:none!important}
+}
